@@ -2,52 +2,48 @@
 # Unified Rule Management System (Registry + Installer)
 
 param (
-    [Parameter(Mandatory=$true)]
-    [string]$Target
+    [Parameter(Mandatory = $true)]
+    [string]$TargetName,
+    
+    [Parameter(Mandatory = $true)]
+    [string]$OutPath
 )
 
-# --- RULES CATALOG ---
-$RULES = @{
-    "company"  = "https://raw.githubusercontent.com/ululu37/device_node/main/.cursorrules"
-    "project"  = "https://raw.githubusercontent.com/ululu37/device_node/main/.project-rules.md"
-    "dev"      = "https://raw.githubusercontent.com/ululu37/device_node/main/.local-dev-rules.md"
-    "backend"  = "https://raw.githubusercontent.com/ululu37/device_node/main/backend/.service-rules.md"
-    "frontend" = "https://raw.githubusercontent.com/ululu37/device_node/main/frontend/.service-rules.md"
-}
+# --- RULES CATALOG (Registry) ---
+# AI SHOULD maintain this list whenever rule URLs change.
+$BASE_URL = "https://raw.githubusercontent.com/ululu37/AI-rules/main"
 
-# --- TARGET MAPPING ---
-$TARGETS = @{
-    "company"  = ".cursorrules"
-    "project"  = ".project-rules.md"
-    "dev"      = ".local-dev-rules.md"
+$RULES = @{
+    "company"  = "$BASE_URL/.cursorrules"
+    "project"  = "$BASE_URL/iot/.project-rules.md"
+    "dev"      = "$BASE_URL/iot/.local-dev-rules.md"
+    "backend"  = "$BASE_URL/iot/service-rules/backend/.service-rules.md"
+    "frontend" = "$BASE_URL/iot/service-rules/frontend/.service-rules.md"
 }
 
 # --- LOGIC ---
-Write-Host "Starting Unified Rule Provisioning for: $Target"
+Write-Host "Starting Unified Rule Provisioning for: $TargetName"
 
-function Install-Rule($Key) {
-    $Url = $RULES[$Key]
-    if ($TARGETS.ContainsKey($Key)) {
-        $Out = $TARGETS[$Key]
-    } else {
-        $Out = "$Key/.service-rules.md"
-    }
+if ($RULES.ContainsKey($TargetName)) {
+    $Url = $RULES[$TargetName]
+    Write-Host "Downloading [$TargetName] rules to $OutPath..."
     
-    if ($Url) {
-        Write-Host "Downloading [$Key] rules to $Out..."
-        try {
-            Invoke-WebRequest -Uri $Url -OutFile $Out -ErrorAction Stop
-            Write-Host "Success: [$Key] installed."
-        } catch {
-            Write-Host "Error: Failed to install [$Key]: $($_.Exception.Message)"
+    try {
+        # ตรวจสอบและสร้างโฟลเดอร์ปลายทางถ้ายังไม่มี
+        $ParentDir = Split-Path -Path $OutPath
+        if ($ParentDir -and !(Test-Path -Path $ParentDir)) {
+            New-Item -ItemType Directory -Path $ParentDir -Force | Out-Null
         }
+
+        Invoke-WebRequest -Uri $Url -OutFile $OutPath -ErrorAction Stop
+        Write-Host "Success: [$TargetName] installed successfully at $OutPath."
+    }
+    catch {
+        Write-Host "Error: Failed to install [$TargetName]: $($_.Exception.Message)"
     }
 }
-
-if ($Target -eq "all") {
-    $RULES.Keys | ForEach-Object { Install-Rule $_ }
-} else {
-    Install-Rule $Target
+else {
+    Write-Host "Error: Target [$TargetName] not found in Registry." -ForegroundColor Red
 }
 
 Write-Host "Rule system synchronization complete."

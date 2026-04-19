@@ -1,0 +1,28 @@
+{
+  "skill_id": "feat_project_snapshot_v1",
+  "title": "Project Architecture Snapshot",
+  "date": "2026-04-19",
+  "description": "Comprehensive summary of ModulaIOT architecture and current development state for AI rapid context-load.",
+  "technical_data": {
+    "project_name": "ModulaIOT",
+    "stack": {
+      "backend": "Rust (Axon/Tokio)",
+      "frontend": "Vue 3, Vite, TailWind (optional)",
+      "database": "PostgreSQL",
+      "cache": "Redis",
+      "messaging": "MQTT (Mosquitto)"
+    },
+    "architecture": {
+      "pattern": "Clean Architecture / Hexagonal",
+      "layers": ["domain", "application", "infrastructure", "presentation"],
+      "deployment": "Docker Compose"
+    },
+    "ai_governance": {
+      "rules_engine": "Hierarchical (.cursorrules -> .project-rules -> .service-rules)",
+      "rule_registry": "scripts/init-rules.ps1",
+      "knowledge_base": "Local-first (.knowledge/guides/) with Invoke-WebRequest fallback to AI-rules repo",
+      "skill_logging": ".skills/SKILLS_LOG.md"
+    },
+    "status": "Active: Implementing AI efficiency and knowledge discovery methods."
+  }
+}
