@@ -50,19 +50,20 @@
 
 ## 📚 KNOWLEDGE MANAGEMENT (การจัดการความรู้)
 
-เพื่อให้ AI ทำงานได้ทรงพลังและแม่นยำ AI ต้องใช้ระบบคลังความรู้แบบ Local-First:
+เพื่อให้ AI ทำงานได้ทรงพลังและแม่นยำ AI ต้องใช้ระบบคลังความรู้แบบ Local-First **(ห้ามลบไฟล์ Knowledge เด็ดขาด)**:
 
-1. **SEARCH ORDER**: 
+1. **PERSISTENCE RULE (กฎการจัดเก็บถาวร)**: ไฟล์ทุกไฟล์ที่โหลดมาในโฟลเดอร์ `.knowledge/` และ `.knowledge/guides/` คือข้อมูลสำคัญและถาวร **ห้าม AI ลบทิ้ง (Delete) หลังจากอ่านหรือใช้งานเสร็จโดยเด็ดขาด** ต้องเก็บไว้ในเครื่องเสมอเพื่อใช้ซ้ำตามหลัก Local-First
+2. **SEARCH ORDER**: 
    - **Step 1**: ตรวจดูโฟลเดอร์ `.knowledge/guides/` ในเครื่องก่อนเสมอ
    - **Step 2**: หากไม่พบ ให้อ่านที่ **`.knowledge/INDEX.md`** เพื่อหา URL ดาวน์โหลด
    - **Step 3**: หากไม่มีในดัชนี ให้พยายามค้นหาที่ GitHub `AI-rules/knowledge`
 
-2. **MASTER INDEX**: `https://raw.githubusercontent.com/ululu37/AI-rules/main/knowledge/INDEX.md`
+3. **MASTER INDEX**: `https://raw.githubusercontent.com/ululu37/AI-rules/main/knowledge/INDEX.md`
 
-3. **AUTO-DOWNLOAD**: หากต้องการไฟล์ที่ไม่มีในเครื่อง ให้ใช้ `Invoke-WebRequest` ดาวน์โหลดจาก URL ที่ระบุใน INDEX.md ทันที
+4. **AUTO-DOWNLOAD**: หากต้องการไฟล์ที่ไม่มีในเครื่อง ให้ใช้ command ดาวน์โหลด (เช่น `Invoke-WebRequest`) จาก URL ที่ระบุใน INDEX.md แล้วบันทึกไว้ที่ `.knowledge/guides/` **และปล่อยไฟล์ทิ้งไว้ตรงนั้น ห้ามลบ**
    - หากโหลดสำเร็จ ให้ Update สถานะใน `INDEX.md` เป็น `Installed`
 
-4. **BOOTSTRAP INDEX**: หากไฟล์ดัชนีหาย ให้ดึงจาก **MASTER INDEX URL** มาติดตั้งใหม่
+5. **BOOTSTRAP INDEX**: หากไฟล์ดัชนีหาย ให้ดึงจาก **MASTER INDEX URL** มาติดตั้งใหม่และเก็บไว้อย่างถาวร
 
 ---
 
@@ -84,17 +85,20 @@
 
 ---
 
-## 💎 CORPORATE STANDARDS & POLICIES
+## 💎 CORPORATE STANDARDS & POLICIES (🚨 CRITICAL: AI MUST READ & FOLLOW STRICTLY)
+
+**⚠️ STRICT AI MANDATE**: READ EVERY SINGLE POINT IN THIS SECTION CAREFULLY TO THE END. FAILURE TO FOLLOW THESE STRICT STANDARDS IS UNACCEPTABLE. YOU MUST STRICTLY ADHERE TO THESE RULES WITHOUT EXCEPTION EVERY TIME YOU CREATE OR MODIFY A PROJECT.
 
 ### 1. Deployment & Environment
 
-- **Container First**: All services must be deployable via Docker/Containers.
-- **Strict No-Hardcoding**: Never hardcode secrets, IPs, or ports. Use `.env` files and environment variables exclusively.
+- **Container First**: All services MUST be deployable via Docker/Containers from the very beginning.
+- **Strict No-Hardcoding**: NEVER hardcode secrets, passwords, API keys, IPs, or ports. Use `.env` files and environment variables exclusively.
 
 ### 2. Design & Aesthetics
 
-- **Professionalism**: Code must be clean, premium, and follow architecture patterns.
-- **No Placeholders**: Never use placeholder images/text. Use `generate_image` or actual content.
+- **Professionalism**: Code must be exceptionally clean, premium, and strictly follow organized architecture patterns. Do not build minimal viable products (MVPs) unless explicitly instructed.
+- **No Placeholders**: NEVER use placeholder images (e.g., no default icons, no plain grey boxes) or dummy text (like Lorem Ipsum). You MUST use the `generate_image` tool or insert actual, relevant content.
+- **Premium UI/UX**: Any visual output or web app must look state-of-the-art, feature rich aesthetics, and be fully responsive.
 
 ---
 
