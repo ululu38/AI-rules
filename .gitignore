@@ -1,0 +1,15 @@
+# Rust
+backend/target/
+backend/.env
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Docker volumes / secrets
+infra/mosquitto/config/passwd
+
+# OS
+.DS_Store
+Thumbs.db
+*.log

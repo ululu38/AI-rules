@@ -1,0 +1,75 @@
+# 🏛️ COMPANY GLOBAL RULES: ModulaIOT
+
+## 🛑 STRICT SECURITY POLICY (IMMUTABLE)
+
+- **AI IS FORBIDDEN** from modifying, deleting, or overwriting this file (`.cursorrules`).
+- Only Humans (Boss/Manager) are allowed to edit this file to ensure corporate standards are preserved.
+- If an edit is requested, the AI must explicitly remind the user: "Only an authorized manager can modify company global rules."
+
+---
+
+## 🧭 RULE PROVISIONING (การติดตั้งกฎ)
+
+เพื่อให้ AI มีบริบทที่ถูกต้อง AI จะต้องจัดการการติดตั้งและอัปเดตกฎผ่านสคริปต์กลางเท่านั้น:
+
+1. **PROVISIONING SCRIPT**: ใช้ **`scripts/init-rules.ps1`** สำหรับการโหลดกฎทุกระดับ
+2. **TARGET MAPPING (โครงสร้างที่ตั้งกฎ)**:
+    - `company`  -> `.cursorrules`
+    - `project`  -> `.project-rules.md`
+    - `dev`      -> `.local-dev-rules.md`
+    - `[service]` -> `[service_folder]/.service-rules.md` (สำหรับทุก Service ในโปรเจกต์)
+3. **AI USAGE**: เมื่อ AI ตรวจพบว่ากฎในบางระดับสูญหายหรือล้าสมัย AI ต้องเรียกใช้สคริปต์นี้ (เช่น `./scripts/init-rules.ps1 -Target [service_name]`)
+4. **MAINTENANCE**: หากมีการเพิ่ม Service ใหม่ หรือเปลี่ยน URL ของกฎ AI ต้องเข้าไปแก้ไขในฐานข้อมูล `🎯 RULES CATALOG` ภายในสคริปต์ `init-rules.ps1` เท่านั้น 
+
+---
+
+## 🛠️ ลำดับการเข้าถึงกฎ (Layered Routing)
+1. **Step 1**: Read Global Standards (THIS FILE).
+2. **Step 2**: Consult `scripts/init-rules.ps1` to ensure rules are synced.
+3. **Step 3**: Follow Downward Path: **Project Rules** -> **Dev Rules** -> **Service Rules**.
+
+---
+
+## 💎 CORPORATE STANDARDS & POLICIES
+
+### 1. Deployment & Environment
+
+- **Container First**: All services must be deployable via Docker/Containers.
+- **Strict No-Hardcoding**: Never hardcode secrets, IPs, or ports. Use `.env` files and environment variables exclusively.
+
+### 2. Design & Aesthetics
+
+- **Professionalism**: Code must be clean, premium, and follow architecture patterns.
+- **No Placeholders**: Never use placeholder images/text. Use `generate_image` or actual content.
+
+---
+
+## 📝 REPORTING & SKILLS DOCUMENTATION
+
+AI MUST document every major achievement or modification as a "Skill".
+
+### 1. Storage Location
+
+- **Per-Service**: Skills must be stored inside the active service's folder in a `.skills/` directory:
+  - e.g., `backend/.skills/SKILLS_LOG.md` and `backend/.skills/data/*.json`.
+- **Global/Project**: If a task affects the whole project (e.g., config, rules), store it in root level `.skills/`.
+
+### 2. Required Format
+
+For every completion, provide:
+
+1. **Summary of Skills**: What was implemented/modified.
+2. **Usage Guide**: How to use the feature.
+3. **Reference JSON**: Structural data schema.
+
+### 3. AI Lookup Procedure (วิธีค้นหาทักษะ)
+
+When starting a task or when asked "what can this system do?", AI MUST:
+
+1. Scan `.skills/` at the root.
+2. Scan `[service]/.skills/` for the active service.
+3. Use these files as the source of truth for current capabilities.
+
+---
+
+_Authorized by: Corporate Management_

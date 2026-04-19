@@ -1,0 +1,164 @@
+version: "3.9"
+
+networks:
+  iot_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  mosquitto_data:
+  mosquitto_log:
+  nodered_data:
+  backend_target:
+  cargo_cache:
+
+services:
+  # ─────────────────────────────────────────
+  # MQTT Broker (Eclipse Mosquitto)
+  # ─────────────────────────────────────────
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: iot_mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"   # MQTT
+      - "9001:9001"   # MQTT over WebSocket
+    volumes:
+      - ./infra/mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./infra/mosquitto/config/acl.conf:/mosquitto/config/acl.conf:ro
+      - ./infra/mosquitto/config/passwd:/mosquitto/config/passwd:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    networks:
+      - iot_net
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h localhost -t health/check -m ping -u ${MQTT_BACKEND_USER} -P ${MQTT_BACKEND_PASS} 2>/dev/null && echo ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─────────────────────────────────────────
+  # PostgreSQL
+  # ─────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: iot_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - iot_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─────────────────────────────────────────
+  # Redis
+  # ─────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: iot_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - iot_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─────────────────────────────────────────
+  # Node-RED
+  # ─────────────────────────────────────────
+  nodered:
+    image: nodered/node-red:3.1
+    container_name: iot_nodered
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    environment:
+      - TZ=Asia/Bangkok
+      - MQTT_USER=${MQTT_NODERED_USER}
+      - MQTT_PASS=${MQTT_NODERED_PASS}
+    volumes:
+      - nodered_data:/data
+      - ./infra/nodered/flows.json:/data/flows.json:rw
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    networks:
+      - iot_net
+
+  # ─────────────────────────────────────────
+  # Rust Backend (Dev Mode: Mount + Cargo Run)
+  # ─────────────────────────────────────────
+  backend:
+    image: rust:1.78-bookworm
+    container_name: iot_backend
+    restart: unless-stopped
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend:/app
+      - backend_target:/app/target
+      - cargo_cache:/usr/local/cargo/registry
+    command: cargo run --bin iot-backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      REDIS_URL: ${REDIS_URL}
+      MQTT_HOST: ${MQTT_HOST}
+      MQTT_PORT: ${MQTT_PORT}
+      MQTT_USER: ${MQTT_BACKEND_USER}
+      MQTT_PASS: ${MQTT_BACKEND_PASS}
+      JWT_SECRET: ${JWT_SECRET}
+      RUST_LOG: info
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+        reservations:
+          memory: 512M
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mosquitto:
+        condition: service_healthy
+    networks:
+      - iot_net
+
+  # ─────────────────────────────────────────
+  # Vue 3 Frontend
+  # ─────────────────────────────────────────
+  frontend:
+    image: node:20-alpine
+    container_name: iot_frontend
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+    environment:
+      - VITE_API_URL=${VITE_API_URL}
+      - VITE_WS_URL=${VITE_WS_URL}
+    networks:
+      - iot_net

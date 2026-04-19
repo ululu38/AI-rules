@@ -1,0 +1,17 @@
+{
+  "skill_id": "global_rules_v1",
+  "skill_name": "Hierarchical Rule & Context Management",
+  "timestamp": "2026-04-19T20:15:00+07:00",
+  "service": "Global",
+  "technical_details": {
+    "hierarchy": [".cursorrules", ".project-rules.md", ".local-dev-rules.md", "*/.service-rules.md"],
+    "security": "Immutable root rules for AI",
+    "storage": "Per-service .skills/ directory",
+    "scripts": ["scripts/sync-rules.ps1"]
+  },
+  "impact": [
+    "Improved context awareness for AI",
+    "Standardized deployment and config paths",
+    "Centralized and versioned corporate rules"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "skill_id": "rule_registry_v1",
+  "skill_name": "Corporate Rule Registry & Upward Routing",
+  "timestamp": "2026-04-19T20:26:00+07:00",
+  "service": "Global",
+  "technical_details": {
+    "registry_mapping": {
+      "IOT_DEVICE_GROUP": "https://raw.githubusercontent.com/ululu37/device_node/main/.cursorrules",
+      "BACKEND_CORE_GROUP": "https://raw.githubusercontent.com/ululu37/device_node/main/backend/.service-rules.md",
+      "FRONTEND_UI_GROUP": "https://raw.githubusercontent.com/ululu37/device_node/main/frontend/.service-rules.md"
+    },
+    "metadata_requirement": ["Service Group ID", "Rule Origin"],
+    "routing_flow": "Service Metadata Check -> Company Registry Lookup -> Auto-installation/Sync"
+  },
+  "impact": [
+    "Eliminated manual link sharing for new services",
+    "Enabled automatic rule updates across service groups",
+    "Strengthened corporate standard enforcement via centralized registry"
+  ]
+}
