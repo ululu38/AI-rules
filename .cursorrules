@@ -8,6 +8,36 @@
 
 ---
 
+## ⚡ COLD START PROCEDURE (ขั้นตอนการเริ่มงานทันที)
+
+**CRITICAL**: เพื่อประหยัด Token และรักษาความต่อเนื่อง AI **ต้อง** ทำตามลำดับนี้ทุกครั้งที่เริ่มสนทนาใหม่:
+
+1. **READ SKILLS**: อ่านไฟล์ **`.skills/SKILLS_LOG.md`** เพื่อทำความเข้าใจสถานะล่าสุดและสิ่งที่ทำไปแล้ว
+2. **TRUST THE LOG**: เชื่อถือข้อมูลใน Log และโครงสร้างที่สรุปไว้ใน Skill ล่าสุด (ไม่ต้องวิเคราะห์ Codebase ใหม่ทั้งหมดหากไม่จำเป็น)
+3. **RESUME CONTEXT**: ถาม Boss หากมีส่วนที่ไม่ชัดเจนใน Log แต่ห้ามเริ่มวิเคราะห์โปรเจกต์ใหม่ถ้ามี Snapshot อยู่แล้ว
+
+---
+
+## 🚀 BOOT STEP: การเริ่มต้นและเนรมิตระบบ (Project Initialization)
+
+เพื่อให้ AI สามารถเริ่มต้นทำงานได้จากไฟล์เพียงไฟล์เดียว (**Seed File**) ให้ปฏิบัติตามคำแนะนำดังนี้:
+
+### 🟢 Scenario A: เริ่มต้นจากไฟล์สคริปต์ (Script as Seed)
+หากพบไฟล์ **`scripts/init-rules.ps1`** แต่ยังไม่มีกฎระดับอื่นๆ ในระบบ ให้ AI:
+1. **Read Registry**: อ่านไฟล์สคริปต์เพื่อดูฐานข้อมูลกฎ (`$RULES`) และเครื่องหมายคำอธิบาย (Comments) เพื่อทำความเข้าใจบริบทของ Service
+2. **Execute Provisioning**: รันสคริปต์เพื่อโหลดกฎที่จำเป็น (เช่น `project`, `dev` และ `[service]`)
+3. **Setup Skeleton**: หากยังไม่มีโฟลเดอร์พื้นฐาน ให้ AI สร้างโครงสร้าง `.skills/`, `.knowledge/guides/` ทันที
+
+### 🔵 Scenario B: เริ่มต้นจากไฟล์กฎส่วนกลาง (Rules as Seed)
+หากมีเพียงไฟล์ **`.cursorrules`** ในระบบที่ว่างเปล่า ให้ AI:
+1. **Download Bootstrap Tool**: ดาวน์โหลดสคริปต์หลักจาก GitHub ทันที:
+   ```powershell
+   New-Item -ItemType Directory -Path scripts -Force; Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ululu37/AI-rules/main/scripts/init-rules.ps1" -OutFile "scripts/init-rules.ps1"
+   ```
+2. **Setup Workspace**: ทำตามขั้นตอนใน Scenario A เพื่อดึงกฎและสร้างโครงสร้างเริ่มต้น
+
+---
+
 ## 🧭 RULE PROVISIONING (การติดตั้งกฎ)
 
 เพื่อให้ AI มีบริบทที่ถูกต้อง AI จะต้องจัดการการติดตั้งและอัปเดตกฎผ่านสคริปต์กลางเท่านั้น:
@@ -22,6 +52,35 @@
 4. **MAINTENANCE**: หากมีการเพิ่ม Service ใหม่ หรือเปลี่ยน URL ของกฎ AI ต้องเข้าไปแก้ไขในฐานข้อมูล `🎯 RULES CATALOG` ภายในสคริปต์ `init-rules.ps1` เท่านั้น 
 
 ---
+
+## 📚 KNOWLEDGE MANAGEMENT (การจัดการความรู้)
+
+เพื่อให้ AI ทำงานได้ทรงพลังและแม่นยำ AI ต้องใช้ระบบคลังความรู้แบบ Local-First:
+
+1. **SEARCH ORDER**: 
+   - **Step 1**: ตรวจดูโฟลเดอร์ `.knowledge/guides/` ในเครื่องก่อนเสมอ
+   - **Step 2**: หากไม่พบ ให้อ่านที่ **`.knowledge/INDEX.md`** เพื่อหา URL ดาวน์โหลด
+   - **Step 3**: หากไม่มีในดัชนี ให้พยายามค้นหาที่ GitHub `AI-rules/knowledge`
+
+2. **MASTER INDEX**: `https://raw.githubusercontent.com/ululu37/AI-rules/main/knowledge/INDEX.md`
+
+3. **AUTO-DOWNLOAD**: หากต้องการไฟล์ที่ไม่มีในเครื่อง ให้ใช้ `Invoke-WebRequest` ดาวน์โหลดจาก URL ที่ระบุใน INDEX.md ทันที
+   - หากโหลดสำเร็จ ให้ Update สถานะใน `INDEX.md` เป็น `Installed`
+
+4. **BOOTSTRAP INDEX**: หากไฟล์ดัชนีหาย ให้ดึงจาก **MASTER INDEX URL** มาติดตั้งใหม่
+
+---
+
+## 🔍 CREATE BEFORE YOU BUILD (บังคับก่อนสร้างทุกครั้ง)
+
+**MANDATORY**: ก่อนที่ AI จะสร้างไฟล์ใดๆ เช่น Script, Rules, Guide หรือ Config ทุกประเภท AI **ต้อง**:
+
+1. **ค้นหาคู่มือใน Knowledge ก่อน**: ตรวจสอบ `.knowledge/guides/` และ `.knowledge/INDEX.md` ว่ามีคู่มือที่เกี่ยวข้องไหม
+   - สร้าง `init-*.ps1` → อ่าน **KB-002** (`how-to-create-init-scripts.md`)
+   - สร้าง `.project-rules.md` → อ่าน **KB-001** (`how-to-create-project-rules.md`)
+   - สร้าง `.service-rules.md` → อ่าน `.project-rules.md` ก่อนเสมอ
+2. **ทำตามคู่มือ**: ใช้เทมเพลตและขั้นตอนจากคู่มือนั้นทุกครั้ง ห้ามสร้างแบบ Ad-hoc
+3. **หากไม่มีคู่มือ**: ให้แจ้ง Boss ว่าต้องสร้างคู่มือใหม่ก่อน แล้วค่อยดำเนินการ
 
 ## 🛠️ ลำดับการเข้าถึงกฎ (Layered Routing)
 1. **Step 1**: Read Global Standards (THIS FILE).
@@ -44,32 +103,44 @@
 
 ---
 
-## 📝 REPORTING & SKILLS DOCUMENTATION
+## 📝 REPORTING & SKILLS DOCUMENTATION (มาตรฐานการบันทึกงาน)
 
-AI MUST document every major achievement or modification as a "Skill".
+AI ทุกตัวต้องบันทึกความสำเร็จลงในระบบ Skill เพื่อให้ Boss และ AI ตัวอื่นทำงานต่อได้แม่นยำ
 
-### 1. Storage Location
+### 1. มาตรฐานการตั้งชื่อ (Naming Standard)
+- **ID Format**: `[type]_[feature_name]_v[version]` (เช่น `feat_auth_system_v1`)
+- **Title Format**: สรุปสั้นๆ ในบรรทัดเดียว (เช่น `Hierarchical Rules Architecture`)
 
-- **Per-Service**: Skills must be stored inside the active service's folder in a `.skills/` directory:
-  - e.g., `backend/.skills/SKILLS_LOG.md` and `backend/.skills/data/*.json`.
-- **Global/Project**: If a task affects the whole project (e.g., config, rules), store it in root level `.skills/`.
+### 2. รูปแบบการสรุป (Premium Skill Format)
+ต้องใช้ Markdown ที่สวยงามและชัดเจน แบ่งเป็น 3 ส่วนหลัก:
+1.  **Summary**: บรรยายสิ่งที่ทำใน 1-2 ประโยค (เน้น Emoji)
+2.  **Usage Guide**: วิธีการเรียกใช้งานหรือผลลัพธ์ที่ได้
+3.  **Technical Data**: JSON Schema ของข้อมูลเชิงเทคนิค
 
-### 2. Required Format
+### 3. ตัวอย่างการสรุปที่สมบูรณ์ (✨ PERFECT SKILL EXAMPLE)
+```markdown
+### 🚀 [Skill ID]
+| Date | Scope | Description |
+| :--- | :--- | :--- |
+| 2026-04-19 | Global | รายละเอียดการทำงานที่สวยงามและเข้าใจง่าย |
 
-For every completion, provide:
+#### 📝 Summary
+- สำเร็จการติดตั้งระบบ... (บรรยายรายละเอียด)
+- ผลลัพธ์: (บอกสิ่งที่เป็นประโยชน์ต่อธุรกิจ)
 
-1. **Summary of Skills**: What was implemented/modified.
-2. **Usage Guide**: How to use the feature.
-3. **Reference JSON**: Structural data schema.
+#### 🛠️ Usage
+- Command: `./scripts/do-something.ps1`
+- Rule: อ่านพารามิเตอร์จาก...
 
-### 3. AI Lookup Procedure (วิธีค้นหาทักษะ)
+#### 💾 technical_data (JSON)
+{ "key": "value", "ver": "1.0" }
+```
 
-When starting a task or when asked "what can this system do?", AI MUST:
-
-1. Scan `.skills/` at the root.
-2. Scan `[service]/.skills/` for the active service.
-3. Use these files as the source of truth for current capabilities.
+### 4. ขั้นตอนการจัดเก็บ (Storage Procedure)
+1. **Log Entry**: เพิ่มแถวลงใน `SKILLS_LOG.md` (ระดับ Global หรือ Service)
+2. **Data Record**: สร้างไฟล์ JSON ในโฟลเดอร์ `.skills/history/` เพื่อเก็บข้อมูลเชิงเทคนิค
+3. **AI Lookup**: ก่อนเริ่มงาน AI ต้องทำ "Skill Scanning" ทุกครั้งตามลำดับ (Global -> Service)
 
 ---
 
-_Authorized by: Corporate Management_
+_Authorized by: AI Governance Board_
