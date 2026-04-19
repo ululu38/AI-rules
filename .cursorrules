@@ -20,19 +20,21 @@
 
 ## 🚀 BOOT STEP: การเริ่มต้นและเนรมิตระบบ (Project Initialization)
 
-**CRITICAL**: ทุกครั้งที่เริ่มสนทนาใหม่กับโปรเจกต์ที่ยังไม่มีกฎระดับล่าง AI **ต้อง** ทำตามขั้นตอนนี้ทันที:
+เพื่อให้ AI สามารถเริ่มต้นทำงานได้จากไฟล์เพียงไฟล์เดียว (**Seed File**) ให้ปฏิบัติตามคำแนะนำดังนี้:
 
-### ✅ ถ้ามีไฟล์ `scripts/init-rules.ps1` อยู่แล้ว
-1. **อ่านสคริปต์**: เปิดไฟล์ `scripts/init-rules.ps1` เพื่อดูฐานข้อมูลกฎ (`$RULES`) และบริบทโปรเจกต์จาก Comments
-2. **รันสคริปต์**: โหลดกฎที่จำเป็น (`project`, `dev`, และกฎของแต่ละ Service) โดยใช้ข้อมูลทั้งหมดจากสคริปต์
-3. **Setup Skeleton**: หากยังไม่มีโฟลเดอร์พื้นฐาน ให้สร้าง `.skills/` และ `.knowledge/guides/` ทันที
+### 🟢 Scenario A: เริ่มต้นจากไฟล์สคริปต์ (Script as Seed)
+หากพบไฟล์ **`scripts/init-rules.ps1`** แต่ยังไม่มีกฎระดับอื่นๆ ในระบบ ให้ AI:
+1. **Read Registry**: อ่านไฟล์สคริปต์เพื่อดูฐานข้อมูลกฎ (`$RULES`) และเครื่องหมายคำอธิบาย (Comments) เพื่อทำความเข้าใจบริบทของ Service
+2. **Execute Provisioning**: รันสคริปต์เพื่อโหลดกฎที่จำเป็น (เช่น `project`, `dev` และ `[service]`)
+3. **Setup Skeleton**: หากยังไม่มีโฟลเดอร์พื้นฐาน ให้ AI สร้างโครงสร้าง `.skills/`, `.knowledge/guides/` ทันที
 
-### ❓ ถ้า **ไม่มี** ไฟล์ `scripts/init-rules.ps1`
-1. **ถาม Dev** เพื่อรวบรวมข้อมูลที่จำเป็น:
-   - ชื่อโปรเจกต์และ Stack หลักคืออะไร?
-   - มี Services อะไรบ้าง? (เช่น `backend`, `frontend`, `iot-device`)
-   - มี GitHub Repo สำหรับ AI-rules ไหม?
-2. **สร้างโครงสร้างเริ่มต้น** ตามข้อมูลที่ได้จาก Dev โดยตรง ไม่ต้องรอสคริปต์
+### 🔵 Scenario B: เริ่มต้นจากไฟล์กฎส่วนกลาง (Rules as Seed)
+หากมีเพียงไฟล์ **`.cursorrules`** ในระบบที่ว่างเปล่า ให้ AI:
+1. **Download Bootstrap Tool**: ดาวน์โหลดสคริปต์หลักจาก GitHub ทันที:
+   ```powershell
+   New-Item -ItemType Directory -Path scripts -Force; Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ululu37/AI-rules/main/scripts/init-rules.ps1" -OutFile "scripts/init-rules.ps1"
+   ```
+2. **Setup Workspace**: ทำตามขั้นตอนใน Scenario A เพื่อดึงกฎและสร้างโครงสร้างเริ่มต้น
 
 ---
 
