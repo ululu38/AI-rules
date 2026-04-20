@@ -5,11 +5,9 @@ This file tracks all available AI operational guides. AI MUST consult this index
 ## 🗂️ KNOWLEDGE REGISTRY
 
 | ID     | Knowledge Name              | Category   | Status    | Remote URL                                                                                              |
-| ------ | --------------------------- | ---------- | --------- | ------------------------------------------------------------------------------------------------------- | --- |
+| ------ | --------------------------- | ---------- | --------- | ------------------------------------------------------------------------------------------------------- |
 | KB-001 | How to Create Project Rules | Governance | Installed | https://raw.githubusercontent.com/ululu37/AI-rules/main/knowledge/guides/how-to-create-project-rules.md |
 | KB-002 | How to Create Init Scripts  | Automation | Installed | https://raw.githubusercontent.com/ululu37/AI-rules/main/knowledge/guides/how-to-create-init-scripts.md  |
-| KB-003 | Bootstrapping Philosophy    | Governance | Installed | https://raw.githubusercontent.com/ululu37/AI-rules/main/knowledge/guides/boot-philosophy.md          |
-| KB-004 | Minimal Seed Workflow       | Automation | Installed | https://raw.githubusercontent.com/ululu37/AI-rules/main/knowledge/guides/minimal-seed-workflow.md   |
 
 ## 🛠️ USAGE INSTRUCTIONS
 
