@@ -88,7 +88,7 @@
 
 ## 🛠️ ลำดับการเข้าถึงกฎ (Layered Routing)
 1. **Step 1**: Read Global Standards (THIS FILE).
-2. **Step 2**: Consult `scripts/init-rules.ps1` to ensure rules are synced.
+2. **Step 2**: Consult `scripts/init-rules.ps1` to sync rules. ถ้าไม่มีให้ถาม dev ว่าต้องการสร้างใหม่ (KB-002) หรือมี URL อยู่แล้ว
 3. **Step 3**: Follow Downward Path: **Project Rules** -> **Dev Rules** -> **Service Rules**.
 
 ---
