@@ -1,19 +1,23 @@
 # 📘 KB-001: How to Create Project Rules
 
 ## 🎯 OBJECTIVE
-คู่มือนี้สอน AI ในการสร้างไฟล์ `.project-rules.md` ใหม่ให้ถูกต้องตามมาตรฐาน ModulaIOT
+
+คู่มือนี้สอน AI ในการสร้างไฟล์ `.project-rules.md` ใหม่ให้ถูกต้องตามมาตรฐาน
 
 ---
 
 ## 🤖 AI PROCEDURE (ขั้นตอนสำหรับ AI)
 
 ### Step 1: ดึง `.cursorrules` มาตรฐานจาก GitHub
+
 เพื่อยืนยันว่ารู้จัก Company Policy ก่อนสร้างกฎโปรเจกต์:
+
 ```powershell
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/ululu37/AI-rules/main/.cursorrules" -OutFile ".cursorrules"
 ```
 
 ### Step 2: สอบถาม Boss เกี่ยวกับโปรเจกต์ใหม่
+
 AI ต้องถามข้อมูลดังนี้ก่อนเขียนไฟล์:
 
 ```
@@ -38,21 +42,24 @@ AI ต้องถามข้อมูลดังนี้ก่อนเข�
 ```
 
 ### Step 3: สร้างไฟล์ตามเทมเพลต
+
 AI ต้องเขียนไฟล์ `.project-rules.md` ใหม่โดยใช้เทมเพลตด้านล่างและเติมข้อมูลจาก Boss
 
 ---
 
 ## 📄 TEMPLATE STANDARD
 
-```markdown
+````markdown
 # 🔵 PROJECT RULES: [PROJECT_NAME]
 
 ## 📂 Project Focus: [คำอธิบายสั้นๆ ใน 1 บรรทัด]
+
 [ขยายความการทำงานของโปรเจกต์ 2-3 บรรทัด]
 
 ---
 
 ## 🔐 AUTHENTICATION & SECURITY ARCHITECTURE (UNIFIED)
+
 AI ต้องระบุรายละเอียด Auth ให้ชัดเจนเพื่อให้ทุก Service ใช้ระบบเดียวกัน:
 
 - **Method**: [เช่น JWT with RSA256]
@@ -72,10 +79,12 @@ AI ต้องระบุรายละเอียด Auth ให้ชั�
     }
   }
   ```
+````
 
 ---
 
 ## 🏗️ BUSINESS LOGIC & ARCHITECTURE (PROTOCOL & IDENTIFIERS)
+
 รายละเอียดการสื่อสารและมาตรฐานข้อมูล:
 
 - **JSON Message Format**: [ระบุโครงสร้าง JSON มาตรฐานที่โปรเจกต์ใช้]
@@ -99,21 +108,25 @@ AI ต้องระบุรายละเอียด Auth ให้ชั�
 ---
 
 ## 🧭 ROUTING TO NEXT LAYERS
+
 1. **Check Local Context**: AI must read **`.local-dev-rules.md`** to see the dev's current local state.
 2. **Check Service Context**: AI must read **`.service-rules.md`** inside the relevant directory:
-    - `[service-1]/` -> Go to `[service-1]/.service-rules.md`
-    - `[service-2]/` -> Go to `[service-2]/.service-rules.md`
-    - [เพิ่ม Service ตามที่โปรเจกต์มี]
+   - `[service-1]/` -> Go to `[service-1]/.service-rules.md`
+   - `[service-2]/` -> Go to `[service-2]/.service-rules.md`
+   - [เพิ่ม Service ตามที่โปรเจกต์มี]
 
 ---
 
 ## 🛠️ PROJECT TOOLS
+
 - **Docker**: All services must be orchestrated via `docker-compose.yml`.
 - **Scripts**: Always check `/scripts` folder for automation utilities.
 - **[เครื่องมืออื่นๆ ที่โปรเจกต์ใช้]**: [อธิบาย]
 
 ---
-*Status: Active Development*
+
+_Status: Active Development_
+
 ```
 
 ---
@@ -128,3 +141,4 @@ AI ต้องระบุรายละเอียด Auth ให้ชั�
 
 ---
 _Authorized by: AI Governance Board_
+```

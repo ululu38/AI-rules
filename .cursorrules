@@ -66,6 +66,7 @@
 
 1. **Project Overview**: สรุปภาพรวม วัตถุประสงค์ และโครงสร้างของโปรเจกต์ (High-level Description)
 2. **Setup & Running**: ขั้นตอนการติดตั้ง (Installation) และวิธีการรันโปรเจกต์ (e.g., Docker commands, Script execution)
+   - **🚨 Deployment Mandatory**: ทุก Service **ต้อง** มี `Dockerfile` และคำสั่งสำหรับการรันผ่าน Container ที่ Boss แค่ Copy-Paste ก็ทำงานได้ทันที
 3. **API & Usage Guide**: 
    - เขียนวิธีการใช้งาน (How to use) อย่างละเอียด
    - หากมี API ต้องระบุ **JSON API Specification** (Endpoint, Method, Example Request/Response) ในรูปแบบ Code Block ที่ชัดเจน
@@ -100,6 +101,7 @@
 ### 1. Deployment & Environment
 
 - **Container First**: All services MUST be deployable via Docker/Containers from the very beginning.
+- **Mandatory Dockerfile**: Every service MUST include a production-ready `Dockerfile` and deployment configuration from its inception. (🚨 ทุก Service ต้องเขียน Dockerfile และพร้อม Deploy ทันทีตั้งแต่เริ่มสร้าง)
 - **Strict No-Hardcoding**: NEVER hardcode secrets, passwords, API keys, IPs, or ports. Use `.env` files and environment variables exclusively.
 
 ### 2. Design & Aesthetics
