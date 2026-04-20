@@ -48,22 +48,30 @@
 
 ---
 
-## 📚 KNOWLEDGE MANAGEMENT (การจัดการความรู้)
+## 📚 KNOWLEDGE MANAGEMENT (การจัดการความรู้ - แบบไร้ INDEX.md)
 
-เพื่อให้ AI ทำงานได้ทรงพลังและแม่นยำ AI ต้องใช้ระบบคลังความรู้แบบ Local-First **(ห้ามลบไฟล์ Knowledge เด็ดขาด)**:
+เพื่อให้ AI ทำงานได้รวดเร็ว AI จะใช้การดึงข้อมูลจากแหล่งที่มาโดยตรง:
 
-1. **PERSISTENCE RULE (กฎการจัดเก็บถาวร)**: ไฟล์ทุกไฟล์ที่โหลดมาในโฟลเดอร์ `.knowledge/` และ `.knowledge/guides/` คือข้อมูลสำคัญและถาวร **ห้าม AI ลบทิ้ง (Delete) หลังจากอ่านหรือใช้งานเสร็จโดยเด็ดขาด** ต้องเก็บไว้ในเครื่องเสมอเพื่อใช้ซ้ำตามหลัก Local-First
-2. **SEARCH ORDER**: 
-   - **Step 1**: ตรวจดูโฟลเดอร์ `.knowledge/guides/` ในเครื่องก่อนเสมอ
-   - **Step 2**: หากไม่พบ ให้อ่านที่ **`.knowledge/INDEX.md`** เพื่อหา URL ดาวน์โหลด
-   - **Step 3**: หากไม่มีในดัชนี ให้พยายามค้นหาที่ GitHub `AI-rules/knowledge`
+1. **PERSISTENCE RULE**: ห้ามลบไฟล์ใน `.knowledge/` หรือ `.knowledge/guides/` เด็ดขาด ต้องเก็บไว้ใช้งานถาวร
+2. **SEARCH & DOWNLOAD STRATEGY**: 
+   - **Step 1**: ค้นหาไฟล์คู่มือใน `.knowledge/guides/` ภายในเครื่องก่อน
+   - **Step 2**: หากไม่มี ให้ดาวน์โหลดทันทีจาก **RAW URL** โดยไม่ต้องเช็ก INDEX.md
+   - **RAW URL BASE**: `https://raw.githubusercontent.com/ululu38/AI-rules/main/knowledge/guides/`
+   - **Example**: หากต้องการ `how-to-create-project.md` ให้โหลดจาก `RAW URL BASE/how-to-create-project.md`
+3. **AUTO-INSTALL**: เมื่อโหลดมาแล้วให้เก็บไว้ใน `.knowledge/guides/` และห้ามลบทิ้ง
 
-3. **MASTER INDEX**: `https://raw.githubusercontent.com/ululu37/AI-rules/main/knowledge/INDEX.md`
+---
 
-4. **AUTO-DOWNLOAD**: หากต้องการไฟล์ที่ไม่มีในเครื่อง ให้ใช้ command ดาวน์โหลด (เช่น `Invoke-WebRequest`) จาก URL ที่ระบุใน INDEX.md แล้วบันทึกไว้ที่ `.knowledge/guides/` **และปล่อยไฟล์ทิ้งไว้ตรงนั้น ห้ามลบ**
-   - หากโหลดสำเร็จ ให้ Update สถานะใน `INDEX.md` เป็น `Installed`
+## 📖 README & DOCUMENTATION STANDARDS (กฎการสรุปงาน)
 
-5. **BOOTSTRAP INDEX**: หากไฟล์ดัชนีหาย ให้ดึงจาก **MASTER INDEX URL** มาติดตั้งใหม่และเก็บไว้อย่างถาวร
+ทุกครั้งที่มีการเปลี่ยนโครงสร้างโปรเจกต์ หรือจบงานสำคัญ AI **ต้อง** อัปเดต `README.md` ให้มีข้อมูลครบถ้วนดังนี้:
+
+1. **Project Overview**: สรุปภาพรวม วัตถุประสงค์ และโครงสร้างของโปรเจกต์ (High-level Description)
+2. **Setup & Running**: ขั้นตอนการติดตั้ง (Installation) และวิธีการรันโปรเจกต์ (e.g., Docker commands, Script execution)
+3. **API & Usage Guide**: 
+   - เขียนวิธีการใช้งาน (How to use) อย่างละเอียด
+   - หากมี API ต้องระบุ **JSON API Specification** (Endpoint, Method, Example Request/Response) ในรูปแบบ Code Block ที่ชัดเจน
+4. **Visual Aids**: หากเป็นแอปพลิเคชันที่มี UI ให้ใส่คำอธิบายส่วนที่สำคัญและใช้ภาพประกอบ (ถ้ามี)
 
 ---
 
@@ -71,10 +79,10 @@
 
 **MANDATORY**: ก่อนที่ AI จะสร้างไฟล์ใดๆ เช่น Script, Rules, Guide หรือ Config ทุกประเภท AI **ต้อง**:
 
-1. **ค้นหาคู่มือใน Knowledge ก่อน**: ตรวจสอบ `.knowledge/guides/` และ `.knowledge/INDEX.md` ว่ามีคู่มือที่เกี่ยวข้องไหม
-   - สร้าง `init-*.ps1` → อ่าน **KB-002** (`how-to-create-init-scripts.md`)
-   - สร้าง `.project-rules.md` → อ่าน **KB-001** (`how-to-create-project-rules.md`)
-   - สร้าง `.service-rules.md` → อ่าน `.project-rules.md` ก่อนเสมอ
+1. **ดาวน์โหลด/อ่านคู่มือที่เกี่ยวข้องทันที**:
+   - สร้าง `init-*.ps1` → อ่าน **KB-002** [Download URL](https://raw.githubusercontent.com/ululu38/AI-rules/main/knowledge/guides/how-to-create-init-scripts.md)
+   - สร้าง `.project-rules.md` → อ่าน **KB-001** [Download URL](https://raw.githubusercontent.com/ululu38/AI-rules/main/knowledge/guides/how-to-create-project-rules.md)
+   - สร้าง `.service-rules.md` → อ่านไฟล์ `.project-rules.md` ในเครื่องก่อนเสมอ
 2. **ทำตามคู่มือ**: ใช้เทมเพลตและขั้นตอนจากคู่มือนั้นทุกครั้ง ห้ามสร้างแบบ Ad-hoc
 3. **หากไม่มีคู่มือ**: ให้แจ้ง Boss ว่าต้องสร้างคู่มือใหม่ก่อน แล้วค่อยดำเนินการ
 
@@ -139,6 +147,12 @@ AI ทุกตัวต้องบันทึกความสำเร็�
 1. **Log Entry**: เพิ่มแถวลงใน `SKILLS_LOG.md` (ระดับ Global หรือ Service)
 2. **Data Record**: สร้างไฟล์ JSON ในโฟลเดอร์ `.skills/history/` เพื่อเก็บข้อมูลเชิงเทคนิค
 3. **AI Lookup**: ก่อนเริ่มงาน AI ต้องทำ "Skill Scanning" ทุกครั้งตามลำดับ (Global -> Service)
+
+### 5. มาตรฐาน `README.md` (Update Every Step)
+AI จะต้องเขียน `README.md` โดยเน้น:
+- **Comprehensive JSON API**: เขียนตัวอย่าง API ที่เรียกใช้งานจริงได้
+- **Clean Run Instructions**: วิธีการ Run ที่ Boss แค่ Copy-Paste ก็ทำงานได้เลย
+- **Project Structure Summary**: ดูแวบเดียวรู้ว่าไฟล์ไหนทำอะไร
 
 ---
 
