@@ -55,9 +55,7 @@
 1. **PERSISTENCE RULE**: ห้ามลบไฟล์ใน `.knowledge/` หรือ `.knowledge/guides/` เด็ดขาด ต้องเก็บไว้ใช้งานถาวร
 2. **SEARCH & DOWNLOAD STRATEGY**: 
    - **Step 1**: ค้นหาไฟล์คู่มือใน `.knowledge/guides/` ภายในเครื่องก่อน
-   - **Step 2**: หากไม่มี ให้ดาวน์โหลดทันทีจาก **RAW URL** โดยไม่ต้องเช็ก INDEX.md
-   - **RAW URL BASE**: `https://raw.githubusercontent.com/ululu38/AI-rules/main/knowledge/guides/`
-   - **Example**: หากต้องการ `how-to-create-project.md` ให้โหลดจาก `RAW URL BASE/how-to-create-project.md`
+   - **Step 2**: หากไม่มี ให้ดาวน์โหลดทันทีจาก **RAW URL** 
 3. **AUTO-INSTALL**: เมื่อโหลดมาแล้วให้เก็บไว้ใน `.knowledge/guides/` และห้ามลบทิ้ง
 
 ---
@@ -72,6 +70,9 @@
    - เขียนวิธีการใช้งาน (How to use) อย่างละเอียด
    - หากมี API ต้องระบุ **JSON API Specification** (Endpoint, Method, Example Request/Response) ในรูปแบบ Code Block ที่ชัดเจน
 4. **Visual Aids**: หากเป็นแอปพลิเคชันที่มี UI ให้ใส่คำอธิบายส่วนที่สำคัญและใช้ภาพประกอบ (ถ้ามี)
+5. **AI-Ready Integration Guide (🚨 MANDATORY)**: 
+   - ทุก Service **ต้อง** สรุป API แต่ละเส้นในรูปแบบที่ AI ตัวอื่นอ่านแล้วเข้าใจบริบทและนำไปเขียนโค้ดเรียกใช้งาน (Integration) ต่อได้ทันที
+   - ต้องระบุ Endpoint, Method, Auth Schema, และ **Actual JSON Request/Response Example** อย่างน้อย 1 ชุดที่ใช้งานได้จริง
 
 ---
 
@@ -82,13 +83,12 @@
 1. **ดาวน์โหลด/อ่านคู่มือที่เกี่ยวข้องทันที**:
    - สร้าง `init-*.ps1` → อ่าน **KB-002** [Download URL](https://raw.githubusercontent.com/ululu38/AI-rules/main/knowledge/guides/how-to-create-init-scripts.md)
    - สร้าง `.project-rules.md` → อ่าน **KB-001** [Download URL](https://raw.githubusercontent.com/ululu38/AI-rules/main/knowledge/guides/how-to-create-project-rules.md)
-   - สร้าง `.service-rules.md` → อ่านไฟล์ `.project-rules.md` ในเครื่องก่อนเสมอ
 2. **ทำตามคู่มือ**: ใช้เทมเพลตและขั้นตอนจากคู่มือนั้นทุกครั้ง ห้ามสร้างแบบ Ad-hoc
 3. **หากไม่มีคู่มือ**: ให้แจ้ง Boss ว่าต้องสร้างคู่มือใหม่ก่อน แล้วค่อยดำเนินการ
 
 ## 🛠️ ลำดับการเข้าถึงกฎ (Layered Routing)
 1. **Step 1**: Read Global Standards (THIS FILE).
-2. **Step 2**: Consult `scripts/init-rules.ps1` to sync rules. ถ้าไม่มีให้ถาม dev ว่าต้องการสร้างใหม่ (KB-002) หรือมี URL อยู่แล้ว
+2. **Step 2**: Consult `scripts/init-rules.ps1` to ensure rules are synced.
 3. **Step 3**: Follow Downward Path: **Project Rules** -> **Dev Rules** -> **Service Rules**.
 
 ---
@@ -140,7 +140,13 @@ AI ทุกตัวต้องบันทึกความสำเร็�
 - Rule: อ่านพารามิเตอร์จาก...
 
 #### 💾 technical_data (JSON)
-{ "key": "value", "ver": "1.0" }
+{ 
+  "key": "value", 
+  "ver": "1.0",
+  "api_snapshots": [
+    { "endpoint": "/api/v1/...", "method": "POST", "desc": "Integrated auth" }
+  ]
+}
 ```
 
 ### 4. ขั้นตอนการจัดเก็บ (Storage Procedure)

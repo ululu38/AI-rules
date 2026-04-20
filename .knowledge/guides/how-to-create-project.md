@@ -20,8 +20,14 @@ AI ต้องถามข้อมูลดังนี้ก่อนเข�
 📋 REQUIRED INFORMATION:
 1. ชื่อโปรเจกต์: (เช่น "ModulaIOT", "SmartFactory")
 2. จุดมุ่งหมายของโปรเจกต์ใน 1 บรรทัด:
-3. Business Logic หลัก:
-   - รูปแบบ Authentication ของ Device/User:
+3. Authentication Architecture (ละเอียด):
+   - ระบบที่ใช้: (เช่น JWT, OAuth2, API Key)
+   - JSON Specification สำหรับ Login/Auth:
+   - วิธีการแชร์ Auth ระหว่าง Service: (เช่น Shared Secret, Auth Service, Redis Session)
+4. Business Logic & Protocol (ละเอียด):
+   - JSON format สำหรับการรับส่งข้อมูล (เช่น Header/Payload structure)
+   - มาตรฐานการสร้าง ID/UUID: (เช่น UUID v4, v7 หรือ 8-digit random)
+   - Static System IDs: (เช่น รายการ device_type_id, service_id)
    - Communication Protocol: (เช่น MQTT, HTTP, gRPC)
    - Data Flow: (เช่น Device → MQTT → Backend → PostgreSQL)
 
@@ -46,8 +52,44 @@ AI ต้องเขียนไฟล์ `.project-rules.md` ใหม่โ�
 
 ---
 
-## 🏗️ BUSINESS LOGIC & ARCHITECTURE
-- **[Auth Method]**: [อธิบายวิธี Authentication ของ Device หรือ User]
+## 🔐 AUTHENTICATION & SECURITY ARCHITECTURE (UNIFIED)
+AI ต้องระบุรายละเอียด Auth ให้ชัดเจนเพื่อให้ทุก Service ใช้ระบบเดียวกัน:
+
+- **Method**: [เช่น JWT with RSA256]
+- **Shared Auth Logic**: [อธิบายว่า Service ใหม่จะใช้ระบบ Auth เดิมได้อย่างไร เช่น "Validate token via Auth Service at :8080/verify"]
+- **JSON API SPECIFICATION (AUTH)**:
+  ```json
+  {
+    "auth_endpoint": "/api/v1/auth/login",
+    "method": "POST",
+    "request": {
+      "username": "string",
+      "password": "string"
+    },
+    "response_success": {
+      "access_token": "string",
+      "expires_in": 3600
+    }
+  }
+  ```
+
+---
+
+## 🏗️ BUSINESS LOGIC & ARCHITECTURE (PROTOCOL & IDENTIFIERS)
+รายละเอียดการสื่อสารและมาตรฐานข้อมูล:
+
+- **JSON Message Format**: [ระบุโครงสร้าง JSON มาตรฐานที่โปรเจกต์ใช้]
+  - Example Payload:
+    ```json
+    {
+      "header": { "msg_id": "UUID", "ts": 123456789, "type": "DATA" },
+      "payload": { "device_id": "...", "data": {} }
+    }
+    ```
+- **Identifier Standards**: [ระบุวิธีเจน UUID เช่น "ใช้ UUID v4 สำหรับทุก ID"]
+- **System Static Constants**:
+  - `device_type_id`: [ระบุ ID คงที่ เช่น 01=Hub, 02=Sensor]
+  - `project_prefix`: [เช่น "IOT_"]
 - **[Protocol & Schema]**:
   - [Direction 1]: `[topic/endpoint format]`
   - [Direction 2]: `[topic/endpoint format]`
